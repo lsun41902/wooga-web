@@ -10,10 +10,13 @@ h1 { font-size: 26px; margin: 0 0 4px; }
 .date { color: var(--sub); font-size: 14px; margin: 0 0 24px; }
 section { background: var(--surface); border-radius: 16px; padding: 20px; margin: 0 0 12px; }
 h2 { font-size: 18px; margin: 0 0 8px; }
+h3 { font-size: 16px; margin: 16px 0 6px; }
 p, li { margin: 0 0 6px; }
 ul { padding-left: 20px; margin: 0; }
 table { width: 100%; border-collapse: collapse; font-size: 15px; }
 th, td { text-align: left; padding: 8px 6px; border-top: 1px solid var(--line); vertical-align: top; }
 th { color: var(--sub); font-weight: 600; }
+/* 처리 근거 열은 줄바꿈하지 않는다 (좁은 화면에서 글자가 한 줄씩 쌓이지 않게) */
+th:last-child, td:last-child { white-space: nowrap; }
 a { color: var(--primary); }
 nav { display: flex; gap: 16px; margin: 0 0 24px; font-size: 14px; }
