@@ -20,3 +20,8 @@ th { color: var(--sub); font-weight: 600; }
 th:last-child, td:last-child { white-space: nowrap; }
 a { color: var(--primary); }
 nav { display: flex; gap: 16px; margin: 0 0 24px; font-size: 14px; }
+/* 오픈소스 라이선스 원문 (licenses.html) */
+details { margin: 12px 0 0; }
+summary { cursor: pointer; color: var(--primary); font-size: 14px; }
+pre { white-space: pre-wrap; font-size: 12px; line-height: 1.5; color: var(--sub); background: var(--ground); border-radius: 8px; padding: 12px; margin: 8px 0 0; }
+.wrap th:last-child, .wrap td:last-child { white-space: normal; }
