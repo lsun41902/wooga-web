@@ -4,7 +4,7 @@
   :root { --ground: #17171C; --surface: #202027; --text: #ECECEF; --sub: #A0A4AE; --primary: #8FCB7E; --line: #2E2E36; }
 }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--ground); color: var(--text); font: 16px/1.7 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; }
+body { margin: 0; background: var(--ground); color: var(--text); font: 16px/1.7 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; word-break: keep-all; overflow-wrap: anywhere; }
 main { max-width: 720px; margin: 0 auto; padding: 32px 16px 64px; }
 h1 { font-size: 26px; margin: 0 0 4px; }
 .date { color: var(--sub); font-size: 14px; margin: 0 0 24px; }
@@ -12,7 +12,7 @@ section { background: var(--surface); border-radius: 16px; padding: 20px; margin
 h2 { font-size: 18px; margin: 0 0 8px; }
 h3 { font-size: 16px; margin: 16px 0 6px; }
 p, li { margin: 0 0 6px; }
-ul { padding-left: 20px; margin: 0; }
+ul, ol { padding-left: 20px; margin: 0; }
 table { width: 100%; border-collapse: collapse; font-size: 15px; }
 th, td { text-align: left; padding: 8px 6px; border-top: 1px solid var(--line); vertical-align: top; }
 th { color: var(--sub); font-weight: 600; }
@@ -25,3 +25,16 @@ details { margin: 12px 0 0; }
 summary { cursor: pointer; color: var(--primary); font-size: 14px; }
 pre { white-space: pre-wrap; font-size: 12px; line-height: 1.5; color: var(--sub); background: var(--ground); border-radius: 8px; padding: 12px; margin: 8px 0 0; }
 .wrap th:last-child, .wrap td:last-child { white-space: normal; }
+/* 누르면 펼쳐지는 장 (처리방침·약관). 제목은 h2처럼 보인다 */
+details.sec { background: var(--surface); border-radius: 16px; margin: 0 0 12px; padding: 0 20px; }
+details.sec[open] { padding-bottom: 20px; }
+details.sec > summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 0; color: var(--text); font-size: 17px; font-weight: 700; list-style: none; }
+details.sec > summary::-webkit-details-marker { display: none; }
+details.sec > summary::after { content: ""; flex: none; width: 8px; height: 8px; margin-right: 4px; border: solid var(--sub); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+details.sec[open] > summary::after { transform: rotate(-135deg); }
+details.sec table { margin: 8px 0 12px; }
+details.sec ul { margin-bottom: 8px; }
+dl { margin: 0; }
+dt { font-weight: 700; margin-top: 10px; }
+dd { margin: 0; color: var(--sub); }
+ul.gap { margin-top: 8px; }
